@@ -709,5 +709,13 @@
       "create": "Créer",
       "err_required": "Veuillez remplir les champs requis (mot de passe ≥ 8 caractères)"
     }
+  },
+  "Subscription": {
+    "lang": {
+      "suspended_title": "École suspendue",
+      "suspended_text": "L'accès est désactivé car l'abonnement est inactif. Veuillez contacter le support pour réactiver votre établissement.",
+      "trial_title": "Période d'essai : {days} jour(s) restant(s)",
+      "trial_text": "À la fin de l'essai, l'accès sera suspendu. Contactez le support pour activer votre abonnement."
+    }
   }
 }

@@ -3,12 +3,21 @@ import { ref, computed } from 'vue'
 import ApiService from '@/core/services/ApiService'
 import JwtService from '@/core/services/JwtService'
 
+export interface UserSchool {
+  id: number
+  name: string
+  plan: string
+  status: 'active' | 'trial' | 'inactive'
+  trial_ends_at: string | null
+}
+
 interface User {
   id: number
   name: string
   email: string
   role: string
   school_id: number | null
+  school?: UserSchool | null
 }
 
 export const useAuthStore = defineStore('auth', () => {

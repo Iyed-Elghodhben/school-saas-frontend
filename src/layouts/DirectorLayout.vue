@@ -7,6 +7,7 @@ import { useConfigStore } from '@/stores/config'
 import { useOnboardingStore } from '@/stores/onboarding'
 import Toaster from '@/components/ui/Toaster.vue'
 import NotificationBell from '@/components/NotificationBell.vue'
+import SubscriptionBanner from '@/components/SubscriptionBanner.vue'
 
 const { t, locale } = useI18n()
 const auth       = useAuthStore()
@@ -281,6 +282,9 @@ function toggleLocale() {
           </div>
         </div>
       </header>
+
+      <!-- Subscription banner (suspended / trial ending) -->
+      <SubscriptionBanner class="shrink-0" />
 
       <!-- Onboarding banner -->
       <div
