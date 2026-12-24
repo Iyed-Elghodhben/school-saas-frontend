@@ -677,5 +677,45 @@
       "err_required": "Le titre et le message sont obligatoires",
       "err_audience": "Veuillez sélectionner un destinataire"
     }
+  },
+  "Platform": {
+    "lang": {
+      "console": "Console",
+      "dashboard": "Tableau de bord",
+      "schools": "Écoles",
+      "school": "École",
+      "onboard_school": "Créer une école",
+      "no_schools": "Aucune école",
+      "users": "utilisateurs",
+      "plan": "Formule",
+      "trial_ends": "Fin d'essai",
+      "suspend": "Suspendre",
+      "activate": "Activer",
+      "status_active": "Active",
+      "status_trial": "Essai",
+      "status_inactive": "Suspendue",
+      "mrr": "Revenu mensuel",
+      "per_month": "par mois",
+      "total_schools": "Écoles totales",
+      "active_schools": "Écoles actives",
+      "on_trial": "En période d'essai",
+      "by_plan": "Par formule",
+      "school_name": "Nom de l'école",
+      "school_email": "Email de l'école",
+      "director_account": "Compte directeur",
+      "director_name": "Nom du directeur",
+      "director_email": "Email du directeur",
+      "director_password": "Mot de passe",
+      "create": "Créer",
+      "err_required": "Veuillez remplir les champs requis (mot de passe ≥ 8 caractères)"
+    }
+  },
+  "Subscription": {
+    "lang": {
+      "suspended_title": "École suspendue",
+      "suspended_text": "L'accès est désactivé car l'abonnement est inactif. Veuillez contacter le support pour réactiver votre établissement.",
+      "trial_title": "Période d'essai : {days} jour(s) restant(s)",
+      "trial_text": "À la fin de l'essai, l'accès sera suspendu. Contactez le support pour activer votre abonnement."
+    }
   }
 }

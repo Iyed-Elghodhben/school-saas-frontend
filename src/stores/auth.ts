@@ -3,12 +3,21 @@ import { ref, computed } from 'vue'
 import ApiService from '@/core/services/ApiService'
 import JwtService from '@/core/services/JwtService'
 
+export interface UserSchool {
+  id: number
+  name: string
+  plan: string
+  status: 'active' | 'trial' | 'inactive'
+  trial_ends_at: string | null
+}
+
 interface User {
   id: number
   name: string
   email: string
   role: string
   school_id: number | null
+  school?: UserSchool | null
 }
 
 export const useAuthStore = defineStore('auth', () => {
@@ -18,6 +27,7 @@ export const useAuthStore = defineStore('auth', () => {
   const isAuthenticated = computed(() => !!token.value && !!user.value)
   const isDirector      = computed(() => user.value?.role === 'director')
   const isParent        = computed(() => user.value?.role === 'parent')
+  const isSuperAdmin    = computed(() => user.value?.role === 'super_admin')
 
   async function login(email: string, password: string): Promise<void> {
     const { data } = await ApiService.post('/auth/login', { email, password })
@@ -59,5 +69,5 @@ export const useAuthStore = defineStore('auth', () => {
     if (user.value) user.value = { ...user.value, school_id: schoolId }
   }
 
-  return { token, user, isAuthenticated, isDirector, isParent, login, logout, init, fetchMe, updateProfile, setSchoolId }
+  return { token, user, isAuthenticated, isDirector, isParent, isSuperAdmin, login, logout, init, fetchMe, updateProfile, setSchoolId }
 })
