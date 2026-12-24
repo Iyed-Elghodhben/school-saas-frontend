@@ -51,7 +51,9 @@
       "reports": "Rapports",
       "settings": "Paramètres école",
       "profile": "Mon profil",
-      "logout": "Déconnexion"
+      "logout": "Déconnexion",
+      "announcements": "Annonces",
+      "notifications": "Notifications"
     }
   },
   "Profile": {
@@ -256,7 +258,8 @@
       "added": "Membre ajouté",
       "updated": "Membre mis à jour",
       "deleted": "Membre supprimé",
-      "confirm_delete": "Supprimer ce membre ?"
+      "confirm_delete": "Supprimer ce membre ?",
+      "role_parent": "Parent"
     }
   },
   "Subjects": {
@@ -649,6 +652,30 @@
       "confirm_delete_book": "Supprimer « {title} » ?",
       "confirm_return": "Confirmer le retour de « {title} » ?",
       "confirm_cancel_res": "Annuler cette réservation ?"
+    }
+  },
+  "Communication": {
+    "lang": {
+      "notifications": "Notifications",
+      "announcements": "Annonces",
+      "new_announcement": "Nouvelle annonce",
+      "no_announcements": "Aucune annonce pour le moment",
+      "no_notifications": "Aucune notification",
+      "mark_all_read": "Tout marquer comme lu",
+      "mark_read": "Marquer comme lu",
+      "see_all": "Voir tout",
+      "title": "Titre",
+      "message": "Message",
+      "audience": "Destinataires",
+      "audience_all": "Toute l'école",
+      "audience_by_role": "Par rôle",
+      "audience_parents_of_class": "Parents d'une classe",
+      "audience_role": "Rôle : {role}",
+      "audience_class": "Classe : {class}",
+      "publish": "Publier",
+      "recipients": "{count} destinataire(s)",
+      "err_required": "Le titre et le message sont obligatoires",
+      "err_audience": "Veuillez sélectionner un destinataire"
     }
   }
 }

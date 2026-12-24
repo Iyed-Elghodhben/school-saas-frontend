@@ -6,6 +6,7 @@ import { useAuthStore } from '@/stores/auth'
 import { useConfigStore } from '@/stores/config'
 import { useParentStore } from '@/stores/parent'
 import Toaster from '@/components/ui/Toaster.vue'
+import NotificationBell from '@/components/NotificationBell.vue'
 
 const { t, locale } = useI18n()
 const auth    = useAuthStore()
@@ -31,6 +32,7 @@ const NAV_ITEMS = [
   { name: 'parent-timetable',    labelKey: 'Parent.lang.timetable',   icon: 'M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z' },
   { name: 'parent-payments',     labelKey: 'Parent.lang.payments',    icon: 'M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z' },
   { name: 'parent-report-cards', labelKey: 'Parent.lang.report_cards', icon: 'M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z' },
+  { name: 'parent-notifications', labelKey: 'Communication.lang.notifications', icon: 'M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9' },
 ]
 
 async function handleLogout() {
@@ -56,6 +58,9 @@ function toggleLocale() {
         <span class="ml-2 text-xs px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-medium">
           {{ t('Parent.lang.portal') }}
         </span>
+        <div class="ms-auto">
+          <NotificationBell />
+        </div>
       </div>
 
       <!-- Child switcher -->

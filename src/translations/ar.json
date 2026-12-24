@@ -51,7 +51,9 @@
       "reports": "التقارير",
       "settings": "إعدادات المدرسة",
       "profile": "ملفي الشخصي",
-      "logout": "تسجيل الخروج"
+      "logout": "تسجيل الخروج",
+      "announcements": "الإعلانات",
+      "notifications": "الإشعارات"
     }
   },
   "Profile": {
@@ -256,7 +258,8 @@
       "added": "تمت إضافة العضو",
       "updated": "تم تحديث بيانات العضو",
       "deleted": "تم حذف العضو",
-      "confirm_delete": "حذف هذا العضو؟"
+      "confirm_delete": "حذف هذا العضو؟",
+      "role_parent": "ولي الأمر"
     }
   },
   "Subjects": {
@@ -647,6 +650,30 @@
       "confirm_delete_book": "حذف « {title} »؟",
       "confirm_return": "تأكيد إرجاع « {title} »؟",
       "confirm_cancel_res": "إلغاء هذا الحجز؟"
+    }
+  },
+  "Communication": {
+    "lang": {
+      "notifications": "الإشعارات",
+      "announcements": "الإعلانات",
+      "new_announcement": "إعلان جديد",
+      "no_announcements": "لا توجد إعلانات حالياً",
+      "no_notifications": "لا توجد إشعارات",
+      "mark_all_read": "تعليم الكل كمقروء",
+      "mark_read": "تعليم كمقروء",
+      "see_all": "عرض الكل",
+      "title": "العنوان",
+      "message": "الرسالة",
+      "audience": "المستلمون",
+      "audience_all": "كامل المدرسة",
+      "audience_by_role": "حسب الدور",
+      "audience_parents_of_class": "أولياء أمور قسم",
+      "audience_role": "الدور: {role}",
+      "audience_class": "القسم: {class}",
+      "publish": "نشر",
+      "recipients": "{count} مستلم",
+      "err_required": "العنوان والرسالة إجباريان",
+      "err_audience": "يرجى اختيار مستلم"
     }
   }
 }
