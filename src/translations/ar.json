@@ -675,5 +675,37 @@
       "err_required": "العنوان والرسالة إجباريان",
       "err_audience": "يرجى اختيار مستلم"
     }
+  },
+  "Platform": {
+    "lang": {
+      "console": "لوحة التحكم",
+      "dashboard": "لوحة القيادة",
+      "schools": "المدارس",
+      "school": "مدرسة",
+      "onboard_school": "إنشاء مدرسة",
+      "no_schools": "لا توجد مدارس",
+      "users": "مستخدمون",
+      "plan": "الباقة",
+      "trial_ends": "نهاية التجربة",
+      "suspend": "تعليق",
+      "activate": "تفعيل",
+      "status_active": "نشطة",
+      "status_trial": "تجريبية",
+      "status_inactive": "معلّقة",
+      "mrr": "الإيراد الشهري",
+      "per_month": "شهرياً",
+      "total_schools": "إجمالي المدارس",
+      "active_schools": "مدارس نشطة",
+      "on_trial": "في فترة تجريبية",
+      "by_plan": "حسب الباقة",
+      "school_name": "اسم المدرسة",
+      "school_email": "بريد المدرسة",
+      "director_account": "حساب المدير",
+      "director_name": "اسم المدير",
+      "director_email": "بريد المدير",
+      "director_password": "كلمة المرور",
+      "create": "إنشاء",
+      "err_required": "يرجى ملء الحقول المطلوبة (كلمة المرور ≥ 8 أحرف)"
+    }
   }
 }

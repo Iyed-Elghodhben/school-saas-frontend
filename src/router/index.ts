@@ -8,6 +8,7 @@ const ROLE_ROUTES: Record<string, string[]> = {
   secretary: ['dashboard', 'students', 'student-detail', 'payments', 'profile', 'classes', 'timetable', 'attendance', 'library', 'rooms', 'enrollments', 'announcements', 'notifications'],
   teacher:   ['teacher-classes', 'timetable', 'attendance', 'exams', 'profile', 'library', 'rooms', 'notifications'],
   parent:    ['parent-dashboard', 'parent-grades', 'parent-attendance', 'parent-timetable', 'parent-payments', 'parent-report-cards', 'parent-notifications'],
+  super_admin: ['admin-dashboard', 'admin-schools', 'profile'],
 }
 
 const router = createRouter({
@@ -62,9 +63,29 @@ const router = createRouter({
         { path: 'notifications', name: 'parent-notifications', component: () => import('@/pages/NotificationsPage.vue') },
       ],
     },
+    // ── Platform super-admin console ────────────────────────────────────────────
+    {
+      path: '/admin',
+      component: () => import('@/layouts/AdminLayout.vue'),
+      meta: { requiresAuth: true, role: 'super_admin' },
+      children: [
+        { path: '',          redirect: '/admin/dashboard' },
+        { path: 'dashboard', name: 'admin-dashboard', component: () => import('@/pages/PlatformDashboardPage.vue') },
+        { path: 'schools',   name: 'admin-schools',   component: () => import('@/pages/AdminSchoolsPage.vue') },
+      ],
+    },
     { path: '/:pathMatch(.*)*', redirect: '/' },
   ],
 })
+
+function homeFor(role?: string) {
+  switch (role) {
+    case 'super_admin': return { name: 'admin-dashboard' }
+    case 'parent':      return { name: 'parent-dashboard' }
+    case 'teacher':     return { name: 'teacher-classes' }
+    default:            return { name: 'dashboard' }
+  }
+}
 
 router.beforeEach(async (to) => {
   const auth = useAuthStore()
@@ -78,7 +99,7 @@ router.beforeEach(async (to) => {
     return { name: 'login' }
   }
   if (to.meta.guest && auth.isAuthenticated) {
-    return auth.user?.role === 'parent' ? { name: 'parent-dashboard' } : { name: 'dashboard' }
+    return homeFor(auth.user?.role)
   }
 
   if (auth.isAuthenticated && auth.user) {
@@ -95,13 +116,8 @@ router.beforeEach(async (to) => {
     // Role-based route access
     const allowed   = ROLE_ROUTES[auth.user.role] ?? ['dashboard']
     const routeName = typeof to.name === 'string' ? to.name : ''
-    const fallback  = auth.user.role === 'parent'
-      ? { name: 'parent-dashboard' }
-      : auth.user.role === 'teacher'
-        ? { name: 'teacher-classes' }
-        : { name: 'dashboard' }
     if (to.meta.requiresAuth && routeName && !allowed.includes(routeName)) {
-      return fallback
+      return homeFor(auth.user.role)
     }
   }
 })
