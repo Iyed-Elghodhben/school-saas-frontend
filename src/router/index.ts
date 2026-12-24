@@ -3,11 +3,11 @@ import { useAuthStore } from '@/stores/auth'
 import { useOnboardingStore } from '@/stores/onboarding'
 
 const ROLE_ROUTES: Record<string, string[]> = {
-  director:  ['dashboard', 'students', 'student-detail', 'payments', 'fees', 'reports', 'settings', 'profile', 'classes', 'timetable', 'attendance', 'exams', 'report-cards', 'library', 'rooms', 'enrollments'],
-  cashier:   ['dashboard', 'students', 'student-detail', 'payments', 'reports', 'profile'],
-  secretary: ['dashboard', 'students', 'student-detail', 'payments', 'profile', 'classes', 'timetable', 'attendance', 'library', 'rooms', 'enrollments'],
-  teacher:   ['teacher-classes', 'timetable', 'attendance', 'exams', 'profile', 'library', 'rooms'],
-  parent:    ['parent-dashboard', 'parent-grades', 'parent-attendance', 'parent-timetable', 'parent-payments', 'parent-report-cards'],
+  director:  ['dashboard', 'students', 'student-detail', 'payments', 'fees', 'reports', 'settings', 'profile', 'classes', 'timetable', 'attendance', 'exams', 'report-cards', 'library', 'rooms', 'enrollments', 'announcements', 'notifications'],
+  cashier:   ['dashboard', 'students', 'student-detail', 'payments', 'reports', 'profile', 'notifications'],
+  secretary: ['dashboard', 'students', 'student-detail', 'payments', 'profile', 'classes', 'timetable', 'attendance', 'library', 'rooms', 'enrollments', 'announcements', 'notifications'],
+  teacher:   ['teacher-classes', 'timetable', 'attendance', 'exams', 'profile', 'library', 'rooms', 'notifications'],
+  parent:    ['parent-dashboard', 'parent-grades', 'parent-attendance', 'parent-timetable', 'parent-payments', 'parent-report-cards', 'parent-notifications'],
 }
 
 const router = createRouter({
@@ -39,6 +39,8 @@ const router = createRouter({
         { path: 'attendance',    name: 'attendance',    component: () => import('@/pages/AttendancePage.vue') },
         { path: 'exams',         name: 'exams',         component: () => import('@/pages/ExamsPage.vue') },
         { path: 'report-cards',  name: 'report-cards',  component: () => import('@/pages/ReportCardsPage.vue') },
+        { path: 'announcements', name: 'announcements', component: () => import('@/pages/AnnouncementsPage.vue') },
+        { path: 'notifications', name: 'notifications', component: () => import('@/pages/NotificationsPage.vue') },
         { path: 'library',         name: 'library',         component: () => import('@/pages/LibraryPage.vue') },
         { path: 'rooms',           name: 'rooms',           component: () => import('@/pages/RoomsPage.vue') },
         { path: 'teacher-classes', name: 'teacher-classes', component: () => import('@/pages/TeacherClassesPage.vue') },
@@ -57,6 +59,7 @@ const router = createRouter({
         { path: 'timetable',     name: 'parent-timetable',    component: () => import('@/pages/ParentTimetablePage.vue') },
         { path: 'payments',      name: 'parent-payments',     component: () => import('@/pages/ParentPaymentsPage.vue') },
         { path: 'report-cards',  name: 'parent-report-cards', component: () => import('@/pages/ParentReportCardsPage.vue') },
+        { path: 'notifications', name: 'parent-notifications', component: () => import('@/pages/NotificationsPage.vue') },
       ],
     },
     { path: '/:pathMatch(.*)*', redirect: '/' },
